@@ -3,6 +3,7 @@ import "./styles.css";
 import useSWR from "swr";
 
 import type { ArtPiece } from "./types";
+import ArtPiecePreview from "./components/ArtPiecePreview/ArtPiecePreview";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -26,6 +27,11 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
+      <ArtPiecePreview
+        name="Jane knows everything"
+        artist="Jane Knowwy"
+        src="https://placehold.co/300x200"
+      />
     </main>
   );
 }
