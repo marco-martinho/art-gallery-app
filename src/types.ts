@@ -1,5 +1,5 @@
 export type ArtPiece = {
   imageSource: string;
-  artistName: string;
-  artTitle: string;
+  artist: string;
+  name: string;
 };
