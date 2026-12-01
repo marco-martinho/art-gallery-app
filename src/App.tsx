@@ -20,6 +20,9 @@ export default function App() {
     fetcher
   );
 
+  if (isLoading) {
+    return "Loading...";
+  }
   if (error) {
     return error.message;
   }
@@ -30,7 +33,7 @@ export default function App() {
       <ArtPiecePreview
         name="Jane knows everything"
         artist="Jane Knowwy"
-        src="https://placehold.co/300x200"
+        image="https://placehold.co/300x200"
       />
     </main>
   );
