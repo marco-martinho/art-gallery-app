@@ -6,9 +6,13 @@ type ArtPiece = {
 };
 
 type ArtPieceProps = {
-  image: string;
+  imageSource: string;
   name: string;
   artist: string;
 };
 
-export type { ArtPiece, ArtPieceProps };
+type ArtPiecesProps = {
+  pieces: ArtPiece[];
+};
+
+export type { ArtPiece, ArtPieceProps, ArtPiecesProps };

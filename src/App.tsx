@@ -30,10 +30,11 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
+
       <ArtPiecePreview
         name="Jane knows everything"
         artist="Jane Knowwy"
-        image="https://placehold.co/300x200"
+        imageSource="https://placehold.co/300x200"
       />
     </main>
   );
