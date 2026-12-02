@@ -4,14 +4,15 @@ import ArtPiecePreview from "../ArtPiecePreview/ArtPiecePreview";
 
 export default function ArtPieces({ pieces }: ArtPiecesProps) {
   return (
-    <ul>
+    <ul className="art-list">
       {pieces.map((piece) => {
         return (
-          <li key={piece.slug}>
+          <li key={piece.slug} className="art-piece">
             <ArtPiecePreview
               name={piece.name}
               imageSource={piece.imageSource}
               artist={piece.artist}
+              slug={piece.slug}
             />
           </li>
         );
