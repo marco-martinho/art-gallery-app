@@ -1,9 +1,10 @@
 import "./styles.css";
 
 import useSWR from "swr";
+import { Routes, Route } from "react-router";
 
 import type { ArtPiece } from "./types";
-import ArtPiecePreview from "./components/ArtPiecePreview/ArtPiecePreview";
+import ArtPieces from "./components/ArtPieces/ArtPieces";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -26,16 +27,16 @@ export default function App() {
   if (error) {
     return error.message;
   }
+  if (!data) {
+    return "No art pieces found";
+  }
 
   return (
     <main>
       <h1>Art Gallery</h1>
-
-      <ArtPiecePreview
-        name="Jane knows everything"
-        artist="Jane Knowwy"
-        imageSource="https://placehold.co/300x200"
-      />
+      <Routes>
+        <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+      </Routes>
     </main>
   );
 }
