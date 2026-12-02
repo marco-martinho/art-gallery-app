@@ -15,7 +15,7 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   return data;
 }
 
-function getRandomArtpiece(pieces: ArtPiece[]): ArtPiece {
+function getRandomArtPiece(pieces: ArtPiece[]): ArtPiece {
   const index = Math.floor(Math.random() * pieces.length);
   return pieces[index];
 }
