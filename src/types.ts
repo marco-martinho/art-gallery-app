@@ -15,4 +15,8 @@ type ArtPiecesProps = {
   pieces: ArtPiece[];
 };
 
-export type { ArtPiece, ArtPieceProps, ArtPiecesProps };
+type SpotlightProps = {
+  pieces: ArtPiece[];
+};
+
+export type { ArtPiece, ArtPieceProps, ArtPiecesProps, SpotlightProps };
