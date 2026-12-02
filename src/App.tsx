@@ -2,6 +2,7 @@ import "./styles.css";
 
 import useSWR from "swr";
 import { Routes, Route } from "react-router";
+import { useState } from "react";
 
 import type { ArtPiece, ArtPieceInfo } from "./types";
 
