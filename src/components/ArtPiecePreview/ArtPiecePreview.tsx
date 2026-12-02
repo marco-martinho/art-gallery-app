@@ -1,16 +1,22 @@
 import "./ArtPiecePreview.css";
-import { ArtPieceProps } from "../../types";
+import type { ArtPieceProps } from "../../types";
+import { Link } from "react-router";
 
 export default function ArtPiecePreview({
   imageSource,
   name,
   artist,
+  slug,
 }: ArtPieceProps) {
   return (
-    <>
-      <img src={imageSource} alt={name} />
-      <p>{name}</p>
-      <p>{artist}</p>
-    </>
+    <article>
+      <Link to={`/art-pieces/${slug}`}>
+        <img src={imageSource} alt={name} />
+        <p>{name}</p>
+      </Link>
+      <p>
+        by <strong>{artist}</strong>
+      </p>
+    </article>
   );
 }

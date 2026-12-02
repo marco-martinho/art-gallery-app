@@ -6,8 +6,10 @@ import { Routes, Route } from "react-router";
 import type { ArtPiece, ArtPieceInfo } from "./types";
 
 import ArtPieces from "./components/ArtPieces/ArtPieces";
+import Navigation from "./components/Navigation/Navigation";
 import Spotlight from "./components/Spotlight/Spotlight";
-import { useState } from "react";
+import Epoch from "./components/Epoch/Epoch";
+import EpochDetails from "./components/EpochDetails/EpochDetails";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -41,9 +43,16 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
+      <Navigation />
       <Routes>
         <Route path="/" element={<Spotlight pieces={data} />} />
         <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        <Route path="/epoch" element={<Epoch pieces={data} />} />
+        <Route
+          path="/art-periods/:period"
+          element={<EpochDetails pieces={data} />}
+        />
+        <Route path="*" element={<p>Page not found</p>} />
       </Routes>
     </main>
   );

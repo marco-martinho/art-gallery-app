@@ -3,6 +3,7 @@ type ArtPiece = {
   artist: string;
   name: string;
   slug: string;
+  year: string;
 };
 
 type ArtPieceInfo = {
@@ -14,6 +15,7 @@ type ArtPieceProps = {
   imageSource: string;
   name: string;
   artist: string;
+  slug: string;
 };
 
 type ArtPiecesProps = {
