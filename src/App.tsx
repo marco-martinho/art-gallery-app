@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router";
 
 import type { ArtPiece } from "./types";
 import ArtPieces from "./components/ArtPieces/ArtPieces";
+import Navigation from "./components/Navigation/Navigation";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -34,8 +35,10 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
+      <Navigation />
       <Routes>
         <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        <Route path="*" element={<p>Page not found</p>} />
       </Routes>
     </main>
   );
