@@ -1,15 +1,16 @@
 import "./Spotlight.css";
 import { SpotlightProps } from "../../types";
 
-export default function Spotlight({
-  artist,
-  name,
-  imageSource,
-}: SpotlightProps) {
+import { getRandomArtPiece } from "../../utils/getRandomArtPiece";
+
+import { useState } from "react";
+
+export default function Spotlight({ pieces }: SpotlightProps) {
+  const [spotlightPiece] = useState(() => getRandomArtPiece(pieces));
   return (
     <>
-      <img src={imageSource} alt={name} />
-      <p>{artist}</p>
+      <img src={spotlightPiece.imageSource} alt={spotlightPiece.name} />
+      <p>{spotlightPiece.artist}</p>
     </>
   );
 }
