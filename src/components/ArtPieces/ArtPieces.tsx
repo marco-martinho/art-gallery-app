@@ -1,5 +1,5 @@
 import "./ArtPieces.css";
-import type { ArtPiece, ArtPiecesProps } from "../../types";
+import type { ArtPiecesProps } from "../../types";
 import ArtPiecePreview from "../ArtPiecePreview/ArtPiecePreview";
 
 export default function ArtPieces({ pieces }: ArtPiecesProps) {
