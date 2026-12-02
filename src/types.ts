@@ -5,7 +5,10 @@ type ArtPiece = {
   slug: string;
 };
 
-type ArtPieceInfo = {};
+type ArtPieceInfo = {
+  slug: string;
+  isFavorite: boolean;
+};
 
 type ArtPieceProps = {
   imageSource: string;
