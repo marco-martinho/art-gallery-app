@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router";
 
 import type { ArtPiece } from "./types";
 import ArtPieces from "./components/ArtPieces/ArtPieces";
+import ArtPiecePreview from "./components/ArtPiecePreview/ArtPiecePreview";
 
 async function fetcher(url: string): Promise<ArtPiece[]> {
   const response = await fetch(url);
@@ -13,6 +14,11 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   }
   const data: ArtPiece[] = await response.json();
   return data;
+}
+
+function getRandomArtpiece(pieces: ArtPiece[]) {
+  const index = Math.floor(Math.random() * pieces.length);
+  return pieces[index];
 }
 
 export default function App() {
@@ -35,6 +41,7 @@ export default function App() {
     <main>
       <h1>Art Gallery</h1>
       <Routes>
+        <Route path="/" element={<ArtPieces pieces={data} />} />
         <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
       </Routes>
     </main>
