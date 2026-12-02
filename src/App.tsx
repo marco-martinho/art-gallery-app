@@ -3,7 +3,7 @@ import "./styles.css";
 import useSWR from "swr";
 import { Routes, Route } from "react-router";
 
-import type { ArtPiece } from "./types";
+import type { ArtPiece, ArtPieceInfo } from "./types";
 
 import ArtPieces from "./components/ArtPieces/ArtPieces";
 import Spotlight from "./components/Spotlight/Spotlight";
@@ -18,10 +18,10 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   return data;
 }
 
-function toggleFavoriteArtPiece(slug) {}
-
 export default function App() {
-  const [ArtPieceInfo] = useState([]);
+  const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
+
+  function toggleFavoriteArtPiece(slug) {}
 
   const { data, error, isLoading } = useSWR(
     "https://example-apis.vercel.app/api/art",
