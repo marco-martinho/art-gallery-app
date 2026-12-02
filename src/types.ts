@@ -5,6 +5,8 @@ type ArtPiece = {
   slug: string;
 };
 
+type ArtPieceInfo = {};
+
 type ArtPieceProps = {
   imageSource: string;
   name: string;
@@ -19,4 +21,10 @@ type SpotlightProps = {
   pieces: ArtPiece[];
 };
 
-export type { ArtPiece, ArtPieceProps, ArtPiecesProps, SpotlightProps };
+export type {
+  ArtPiece,
+  ArtPieceInfo,
+  ArtPieceProps,
+  ArtPiecesProps,
+  SpotlightProps,
+};
