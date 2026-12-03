@@ -24,7 +24,18 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
 export default function App() {
   const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
 
-  function toggleFavoriteArtPiece(slug) {}
+  function toggleFavoriteArtPiece(slug: string) {
+    const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
+    if (existingInfo) {
+      setArtPieceInfo(
+        artPieceInfo.map((info) =>
+          info.slug === slug ? { ...info, isFavorite: !info.isFavorite } : info
+        )
+      );
+    } else {
+      setArtPieceInfo([...artPieceInfo, { slug, isFavorite: true }]);
+    }
+  }
 
   const { data, error, isLoading } = useSWR(
     "https://example-apis.vercel.app/api/art",
