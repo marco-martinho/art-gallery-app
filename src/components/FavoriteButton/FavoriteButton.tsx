@@ -1,6 +1,6 @@
 import "./FavoriteButton.css";
 import { Heart } from "lucide-react";
-import type { FavoriteButtonProps } from "./types";
+import type { FavoriteButtonProps } from "../../types";
 
 export default function FavoriteButton({
   isFavorite,
