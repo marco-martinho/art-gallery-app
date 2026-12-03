@@ -100,7 +100,13 @@ export default function App() {
         />
         <Route
           path="/art-pieces/:slug"
-          element={<ArtPieceDetails pieces={data} />}
+          element={
+            <ArtPieceDetails
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
         />
         <Route path="/epoch" element={<Epoch pieces={data} />} />
         <Route
