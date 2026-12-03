@@ -8,9 +8,15 @@ type ArtPiece = {
   slug: string;
 };
 
+type ArtPieceComment = {
+  text: string;
+  date: string;
+};
+
 type ArtPieceInfo = {
   slug: string;
   isFavorite: boolean;
+  comments: ArtPieceComment[];
 };
 
 type ArtPieceProps = {
@@ -20,6 +26,13 @@ type ArtPieceProps = {
   slug: string;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+};
+
+type ArtPieceDetailsProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
+  onAddComment: (slug: string, text: string) => void;
 };
 
 type EpochDetailsProps = {
@@ -49,24 +62,18 @@ type ColorPaletteProps = {
   colors: string[];
 };
 
-type ArtPieceDetailsProps = {
-  pieces: ArtPiece[];
-  artPieceInfo: ArtPieceInfo[];
-  onToggleFavorite: (slug: string) => void;
-};
-
 type ArtPeriodProps = {
   pieces: ArtPiece[];
 };
 
 export type {
   ArtPiece,
+  ArtPieceComment,
   ArtPieceInfo,
   ArtPieceProps,
   ArtPiecesProps,
   SpotlightProps,
   ArtPieceDetailsProps,
-  ArtPeriodProps,
   ColorPaletteProps,
   FavoriteButtonProps,
   EpochDetailsProps,
