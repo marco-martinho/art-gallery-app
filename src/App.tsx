@@ -6,6 +6,7 @@ import { Routes, Route } from "react-router";
 import type { ArtPiece } from "./types";
 
 import ArtPieces from "./components/ArtPieces/ArtPieces";
+import ArtPieceDetails from "./components/ArtPieceDetails/ArtPieceDetails";
 import Navigation from "./components/Navigation/Navigation";
 import Spotlight from "./components/Spotlight/Spotlight";
 import Epoch from "./components/Epoch/Epoch";
@@ -43,6 +44,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Spotlight pieces={data} />} />
         <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        <Route
+          path="/art-pieces/:slug"
+          element={<ArtPieceDetails pieces={data} />}
+        />
         <Route path="/epoch" element={<Epoch pieces={data} />} />
         <Route
           path="/art-periods/:period"
