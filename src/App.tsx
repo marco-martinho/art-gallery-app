@@ -65,6 +65,12 @@ export default function App() {
     }
   }
 
+  function isArtPieceFavorite(slug: string): boolean {
+    const pieceInfo = artPieceInfo.find((info) => info.slug === slug);
+    const isFavorite = pieceInfo?.isFavorite ?? false;
+    return isFavorite;
+  }
+
   const { data, error, isLoading } = useSWR(
     "https://example-apis.vercel.app/api/art",
     fetcher
@@ -80,31 +86,13 @@ export default function App() {
     return "No art pieces found";
   }
 
+  const favoritePieces = data.filter((piece) => isArtPieceFavorite(piece.slug));
+
   return (
     <main>
       <h1>Art Gallery</h1>
       <Navigation />
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Spotlight
-              pieces={data}
-              artPieceInfo={artPieceInfo}
-              onToggleFavorite={toggleFavoriteArtPiece}
-            />
-          }
-        />
-        <Route
-          path="/art-pieces"
-          element={
-            <ArtPieces
-              pieces={data}
-              artPieceInfo={artPieceInfo}
-              onToggleFavorite={toggleFavoriteArtPiece}
-            />
-          }
-        />
         <Route
           path="/"
           element={
@@ -142,6 +130,16 @@ export default function App() {
           element={
             <EpochDetails
               pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
+        <Route
+          path="/favorites"
+          element={
+            <ArtPieces
+              pieces={favoritePieces}
               artPieceInfo={artPieceInfo}
               onToggleFavorite={toggleFavoriteArtPiece}
             />
