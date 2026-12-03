@@ -57,7 +57,16 @@ export default function App() {
       <h1>Art Gallery</h1>
       <Navigation />
       <Routes>
-        <Route path="/" element={<Spotlight pieces={data} />} />
+        <Route
+          path="/"
+          element={
+            <Spotlight
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
         <Route
           path="/art-pieces"
           element={
@@ -71,7 +80,13 @@ export default function App() {
         <Route path="/epoch" element={<Epoch pieces={data} />} />
         <Route
           path="/art-periods/:period"
-          element={<EpochDetails pieces={data} />}
+          element={
+            <EpochDetails
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
         />
         <Route path="*" element={<p>Page not found</p>} />
       </Routes>
