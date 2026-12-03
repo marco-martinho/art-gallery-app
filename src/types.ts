@@ -20,6 +20,8 @@ type ArtPieceProps = {
 
 type ArtPiecesProps = {
   pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
 };
 
 type SpotlightProps = {
@@ -28,6 +30,8 @@ type SpotlightProps = {
 
 type FavoriteButtonProps = {
   fill: boolean;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 };
 
 export type {
@@ -36,4 +40,5 @@ export type {
   ArtPieceProps,
   ArtPiecesProps,
   SpotlightProps,
+  FavoriteButtonProps,
 };
