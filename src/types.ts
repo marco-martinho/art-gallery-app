@@ -16,6 +16,8 @@ type ArtPieceProps = {
   name: string;
   artist: string;
   slug: string;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 };
 
 type ArtPiecesProps = {
@@ -29,7 +31,6 @@ type SpotlightProps = {
 };
 
 type FavoriteButtonProps = {
-  fill: boolean;
   isFavorite: boolean;
   onToggleFavorite: () => void;
 };
