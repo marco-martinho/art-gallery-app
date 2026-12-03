@@ -3,8 +3,13 @@ import type { ArtPieceDetailsProps } from "../../types";
 import { getArtPeriod } from "../../utils/artPeriods";
 import ColorPalette from "../ColorPalette/ColorPalette";
 import "./ArtPieceDetails.css";
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
-export default function ArtPieceDetails({ pieces }: ArtPieceDetailsProps) {
+export default function ArtPieceDetails({
+  pieces,
+  artPieceInfo,
+  onToggleFavorite,
+}: ArtPieceDetailsProps) {
   const { slug } = useParams();
   const artPiece = pieces.find((piece) => piece.slug === slug);
 
@@ -13,8 +18,15 @@ export default function ArtPieceDetails({ pieces }: ArtPieceDetailsProps) {
   }
   const artPeriod = getArtPeriod(artPiece.year);
 
+  const pieceInfo = artPieceInfo.find((info) => info.slug === artPiece.slug);
+  const isFavorite = pieceInfo?.isFavorite ?? false;
+
   return (
     <section className="art-piece-details">
+      <FavoriteButton
+        isFavorite={isFavorite}
+        onToggleFavorite={() => onToggleFavorite(artPiece.slug)}
+      />
       <h2>{artPiece.name}</h2>
       <img
         className="art-piece-details__image"

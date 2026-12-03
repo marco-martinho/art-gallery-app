@@ -49,6 +49,16 @@ type ColorPaletteProps = {
   colors: string[];
 };
 
+type ArtPieceDetailsProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
+};
+
+type ArtPeriodProps = {
+  pieces: ArtPiece[];
+};
+
 export type {
   ArtPiece,
   ArtPieceInfo,
