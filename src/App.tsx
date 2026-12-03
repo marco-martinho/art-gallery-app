@@ -58,7 +58,16 @@ export default function App() {
       <Navigation />
       <Routes>
         <Route path="/" element={<Spotlight pieces={data} />} />
-        <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        <Route
+          path="/art-pieces"
+          element={
+            <ArtPieces
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
         <Route path="/epoch" element={<Epoch pieces={data} />} />
         <Route
           path="/art-periods/:period"
