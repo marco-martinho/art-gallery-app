@@ -1,8 +1,12 @@
+import "./Spotlight.css";
+
 import { useState } from "react";
+import { Link } from "react-router";
+
 import type { SpotlightProps } from "../../types";
 import { getRandomArtPiece } from "../../utils/getRandomArtPiece";
-import { Link } from "react-router";
-import "./Spotlight.css";
+
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
 export default function Spotlight({ pieces }: SpotlightProps) {
   const [spotlightPieces] = useState(() => {
@@ -19,6 +23,10 @@ export default function Spotlight({ pieces }: SpotlightProps) {
     <section className="spotlight">
       {spotlightPieces.map((piece) => (
         <article key={piece.slug}>
+          <FavoriteButton
+            isFavorite={false}
+            onToggleFavorite={() => handleToggleFavorite}
+          />
           <Link to={`/art-pieces/${piece.slug}`}>
             <img src={piece.imageSource} alt={piece.name} />
             <p>{piece.name}</p>
