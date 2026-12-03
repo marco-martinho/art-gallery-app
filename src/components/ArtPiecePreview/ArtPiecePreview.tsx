@@ -1,6 +1,10 @@
 import "./ArtPiecePreview.css";
-import type { ArtPieceProps } from "../../types";
+
 import { Link } from "react-router";
+
+import type { ArtPieceProps } from "../../types";
+
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
 
 export default function ArtPiecePreview({
   imageSource,
@@ -10,6 +14,10 @@ export default function ArtPiecePreview({
 }: ArtPieceProps) {
   return (
     <article>
+      <FavoriteButton
+        isFavorite={false}
+        onToggleFavorite={() => handleToggleFavorite}
+      />
       <Link to={`/art-pieces/${slug}`}>
         <img src={imageSource} alt={name} />
         <p>{name}</p>
