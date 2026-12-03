@@ -1,10 +1,6 @@
 import { useParams } from "react-router";
-import type { ArtPiece } from "../../types";
+import type { ArtPiece, EpochDetailsProps } from "../../types";
 import ArtPiecePreview from "../ArtPiecePreview/ArtPiecePreview";
-
-type EpochDetailsProps = {
-  pieces: ArtPiece[];
-};
 
 const periods = [
   {
@@ -28,7 +24,11 @@ const periods = [
   },
 ];
 
-export default function EpochDetails({ pieces }: EpochDetailsProps) {
+export default function EpochDetails({
+  pieces,
+  artPieceInfo,
+  onToggleFavorite,
+}: EpochDetailsProps) {
   const { period } = useParams();
 
   const selectedPeriod = periods.find((item) => item.slug === period);
@@ -55,16 +55,24 @@ export default function EpochDetails({ pieces }: EpochDetailsProps) {
           periodPieces.length > 12 ? "art-list" : "art-list epoch-art-list"
         }
       >
-        {periodPieces.map((piece) => (
-          <li key={piece.slug} className="art-piece">
-            <ArtPiecePreview
-              name={piece.name}
-              imageSource={piece.imageSource}
-              artist={piece.artist}
-              slug={piece.slug}
-            />
-          </li>
-        ))}
+        {periodPieces.map((piece) => {
+          const pieceInfo = artPieceInfo.find(
+            (info) => info.slug === piece.slug
+          );
+          const isFavorite = pieceInfo?.isFavorite ?? false;
+          return (
+            <li key={piece.slug} className="art-piece">
+              <ArtPiecePreview
+                name={piece.name}
+                imageSource={piece.imageSource}
+                artist={piece.artist}
+                slug={piece.slug}
+                isFavorite={isFavorite}
+                onToggleFavorite={() => onToggleFavorite(piece.slug)}
+              />
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
