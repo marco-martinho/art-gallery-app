@@ -23,10 +23,6 @@ export default function Spotlight({ pieces }: SpotlightProps) {
     <section className="spotlight">
       {spotlightPieces.map((piece) => (
         <article key={piece.slug}>
-          <FavoriteButton
-            isFavorite={false}
-            onToggleFavorite={() => handleToggleFavorite}
-          />
           <Link to={`/art-pieces/${piece.slug}`}>
             <img src={piece.imageSource} alt={piece.name} />
             <p>{piece.name}</p>
