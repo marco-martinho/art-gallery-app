@@ -11,6 +11,7 @@ export default function Navigation() {
       <NavLink to="/art-pieces">Gallery</NavLink>
 
       <NavLink to="/epoch">Epoch</NavLink>
+      <NavLink to="/favorites">Favorites</NavLink>
     </nav>
   );
 }
