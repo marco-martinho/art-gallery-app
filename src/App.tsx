@@ -2,8 +2,9 @@ import "./styles.css";
 
 import useSWR from "swr";
 import { Routes, Route } from "react-router";
+import { useState } from "react";
 
-import type { ArtPiece } from "./types";
+import type { ArtPiece, ArtPieceInfo } from "./types";
 
 import ArtPieces from "./components/ArtPieces/ArtPieces";
 import ArtPieceDetails from "./components/ArtPieceDetails/ArtPieceDetails";
@@ -22,6 +23,21 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
 }
 
 export default function App() {
+  const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
+
+  function toggleFavoriteArtPiece(slug: string) {
+    const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
+    if (existingInfo) {
+      setArtPieceInfo(
+        artPieceInfo.map((info) =>
+          info.slug === slug ? { ...info, isFavorite: !info.isFavorite } : info
+        )
+      );
+    } else {
+      setArtPieceInfo([...artPieceInfo, { slug, isFavorite: true }]);
+    }
+  }
+
   const { data, error, isLoading } = useSWR(
     "https://example-apis.vercel.app/api/art",
     fetcher
@@ -42,8 +58,46 @@ export default function App() {
       <h1>Art Gallery</h1>
       <Navigation />
       <Routes>
-        <Route path="/" element={<Spotlight pieces={data} />} />
-        <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        <Route
+          path="/"
+          element={
+            <Spotlight
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
+        <Route
+          path="/art-pieces"
+          element={
+            <ArtPieces
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
+        <Route
+          path="/"
+          element={
+            <Spotlight
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
+        <Route
+          path="/art-pieces"
+          element={
+            <ArtPieces
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
         <Route
           path="/art-pieces/:slug"
           element={<ArtPieceDetails pieces={data} />}
@@ -51,7 +105,13 @@ export default function App() {
         <Route path="/epoch" element={<Epoch pieces={data} />} />
         <Route
           path="/art-periods/:period"
-          element={<EpochDetails pieces={data} />}
+          element={
+            <EpochDetails
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
         />
         <Route path="*" element={<p>Page not found</p>} />
       </Routes>
