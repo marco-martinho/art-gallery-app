@@ -4,6 +4,7 @@ type ArtPiece = {
   name: string;
   year: string;
   genre: string;
+  colors: string[];
   slug: string;
 };
 
@@ -30,6 +31,10 @@ type ArtPeriodProps = {
   pieces: ArtPiece[];
 };
 
+type ColorPaletteProps = {
+  colors: string[];
+};
+
 export type {
   ArtPiece,
   ArtPieceProps,
@@ -37,4 +42,5 @@ export type {
   SpotlightProps,
   ArtPieceDetailsProps,
   ArtPeriodProps,
+  ColorPaletteProps,
 };

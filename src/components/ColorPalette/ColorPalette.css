@@ -1,0 +1,12 @@
+.color-palette {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.color-palette span {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
