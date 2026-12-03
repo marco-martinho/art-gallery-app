@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router";
 import type { ArtPieceDetailsProps } from "../../types";
 import { getArtPeriod } from "../../utils/artPeriods";
+import ColorPalette from "../ColorPalette/ColorPalette";
 import "./ArtPieceDetails.css";
 
 export default function ArtPieceDetails({ pieces }: ArtPieceDetailsProps) {
@@ -23,6 +24,7 @@ export default function ArtPieceDetails({ pieces }: ArtPieceDetailsProps) {
       <p>{artPiece.artist}</p>
       <p>{artPiece.year}</p>
       <p>{artPiece.genre}</p>
+      <ColorPalette colors={artPiece.colors} />
       {artPeriod && (
         <Link
           className="art-piece-details__back-link"

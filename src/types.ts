@@ -4,6 +4,7 @@ type ArtPiece = {
   name: string;
   year: string;
   genre: string;
+  colors: string[];
   slug: string;
 };
 
@@ -44,12 +45,19 @@ type FavoriteButtonProps = {
   onToggleFavorite: () => void;
 };
 
+type ColorPaletteProps = {
+  colors: string[];
+};
+
 export type {
   ArtPiece,
   ArtPieceInfo,
   ArtPieceProps,
   ArtPiecesProps,
   SpotlightProps,
+  ArtPieceDetailsProps,
+  ArtPeriodProps,
+  ColorPaletteProps,
   FavoriteButtonProps,
   EpochDetailsProps,
 };
