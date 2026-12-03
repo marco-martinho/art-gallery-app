@@ -5,29 +5,19 @@ import { Link } from "react-router";
 import "./Spotlight.css";
 
 export default function Spotlight({ pieces }: SpotlightProps) {
-  const [spotlightPieces] = useState(() => {
-    const firstPiece = getRandomArtPiece(pieces);
-    const remainingPieces = pieces.filter(
-      (piece) => piece.slug !== firstPiece.slug
-    );
-    const secondPiece = getRandomArtPiece(remainingPieces);
-
-    return [firstPiece, secondPiece];
-  });
+  const [spotlightPiece] = useState(() => getRandomArtPiece(pieces));
 
   return (
     <section className="spotlight">
-      {spotlightPieces.map((piece) => (
-        <article key={piece.slug}>
-          <Link to={`/art-pieces/${piece.slug}`}>
-            <img src={piece.imageSource} alt={piece.name} />
-            <p>{piece.name}</p>
-          </Link>
-          <p>
-            by <strong>{piece.artist}</strong>
-          </p>
-        </article>
-      ))}
+      <article>
+        <Link to={`/art-pieces/${spotlightPiece.slug}`}>
+          <img src={spotlightPiece.imageSource} alt={spotlightPiece.name} />
+          <p>{spotlightPiece.name}</p>
+        </Link>
+        <p>
+          by <strong>{spotlightPiece.artist}</strong>
+        </p>
+      </article>
     </section>
   );
 }
