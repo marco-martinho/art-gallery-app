@@ -2,8 +2,9 @@ type ArtPiece = {
   imageSource: string;
   artist: string;
   name: string;
-  slug: string;
   year: string;
+  genre: string;
+  slug: string;
 };
 
 type ArtPieceProps = {
@@ -21,4 +22,19 @@ type SpotlightProps = {
   pieces: ArtPiece[];
 };
 
-export type { ArtPiece, ArtPieceProps, ArtPiecesProps, SpotlightProps };
+type ArtPieceDetailsProps = {
+  pieces: ArtPiece[];
+};
+
+type ArtPeriodProps = {
+  pieces: ArtPiece[];
+};
+
+export type {
+  ArtPiece,
+  ArtPieceProps,
+  ArtPiecesProps,
+  SpotlightProps,
+  ArtPieceDetailsProps,
+  ArtPeriodProps,
+};
