@@ -2,8 +2,9 @@ type ArtPiece = {
   imageSource: string;
   artist: string;
   name: string;
-  slug: string;
   year: string;
+  genre: string;
+  slug: string;
 };
 
 type ArtPieceInfo = {

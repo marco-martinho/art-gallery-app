@@ -1,0 +1,25 @@
+.spotlight {
+  width: 100%;
+  max-width: 68rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.spotlight article {
+  width: 100%;
+}
+
+.spotlight img {
+  display: block;
+  width: 100%;
+  max-width: 66rem;
+  max-height: 46rem;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
