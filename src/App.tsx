@@ -77,8 +77,27 @@ export default function App() {
               onToggleFavorite={toggleFavoriteArtPiece}
             />
           }
-        <Route path="/" element={<Spotlight pieces={data} />} />
-        <Route path="/art-pieces" element={<ArtPieces pieces={data} />} />
+        />
+        <Route
+          path="/"
+          element={
+            <Spotlight
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
+        <Route
+          path="/art-pieces"
+          element={
+            <ArtPieces
+              pieces={data}
+              artPieceInfo={artPieceInfo}
+              onToggleFavorite={toggleFavoriteArtPiece}
+            />
+          }
+        />
         <Route
           path="/art-pieces/:slug"
           element={<ArtPieceDetails pieces={data} />}
