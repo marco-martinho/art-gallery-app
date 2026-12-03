@@ -26,6 +26,10 @@ type SpotlightProps = {
   pieces: ArtPiece[];
 };
 
+type FavoriteButtonProps = {
+  fill: boolean;
+};
+
 export type {
   ArtPiece,
   ArtPieceInfo,
