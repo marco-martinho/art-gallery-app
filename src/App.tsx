@@ -179,7 +179,7 @@ export default function App() {
                 onToggleFavorite={toggleFavoriteArtPiece}
               />
             ) : (
-              <p>No favorites added yet</p>
+              <p className="empty-message">No favorites added yet</p>
             )
           }
         />

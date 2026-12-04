@@ -91,6 +91,10 @@ img {
   border-top-left-radius: 10px;
 }
 
+.empty-message {
+  text-align: center;
+}
+
 /* Responsive layouts */
 
 @media (max-width: 600px) {
