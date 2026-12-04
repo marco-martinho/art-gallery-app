@@ -32,7 +32,8 @@ function loadArtPiecesInfo(): ArtPieceInfo[] {
 }
 
 export default function App() {
-  const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
+  const [artPieceInfo, setArtPieceInfo] =
+    useState<ArtPieceInfo[]>(loadArtPiecesInfo);
 
   function toggleFavoriteArtPiece(slug: string) {
     const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
