@@ -2,7 +2,7 @@ import "./styles.css";
 
 import useSWR from "swr";
 import { Routes, Route } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import type { ArtPiece, ArtPieceInfo } from "./types";
 
@@ -21,9 +21,22 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   const data: ArtPiece[] = await response.json();
   return data;
 }
+function loadArtPiecesInfo(): ArtPieceInfo[] {
+  const storedArtPieceInfo = localStorage.getItem("artPiecesInfo");
+  if (storedArtPieceInfo === null) {
+    return [];
+  } else {
+    const parsedInfo: ArtPieceInfo[] = JSON.parse(storedArtPieceInfo);
+    return parsedInfo;
+  }
+}
 
 export default function App() {
-  const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
+  const [artPieceInfo, setArtPieceInfo] =
+    useState<ArtPieceInfo[]>(loadArtPiecesInfo);
+  useEffect(() => {
+    localStorage.setItem("artPiecesInfo", JSON.stringify(artPieceInfo));
+  }, [artPieceInfo]);
 
   function toggleFavoriteArtPiece(slug: string) {
     const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
