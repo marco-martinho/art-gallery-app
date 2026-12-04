@@ -111,6 +111,11 @@ img {
   color: var(--text);
   background-image: url("/Dark-Backgroung.png");
 }
+.empty-message {
+  text-align: center;
+}
+
+/* Responsive layouts */
 
 :root[data-theme="dark"] main {
   color: var(--text);
