@@ -6,7 +6,7 @@ import "./EpochDetails.css";
 const periods = [
   {
     title: "Historical Art",
-    years: "X–XVII",
+    years: "X-XVII",
     slug: "historical-art",
     centuries: [10, 11, 12, 13, 14, 15, 16, 17],
   },
@@ -19,7 +19,7 @@ const periods = [
   { title: "Modern Art", years: "XIX", slug: "modern-art", centuries: [19] },
   {
     title: "Contemporary Art",
-    years: "XX–XXI",
+    years: "XX-XXI",
     slug: "contemporary-art",
     centuries: [20, 21],
   },
@@ -51,11 +51,7 @@ export default function EpochDetails({
         {selectedPeriod.title} ({selectedPeriod.years})
       </h2>
 
-      <ul
-        className={
-          periodPieces.length > 12 ? "art-list" : "art-list epoch-art-list"
-        }
-      >
+      <ul className="art-list epoch-art-list">
         {periodPieces.map((piece) => {
           const pieceInfo = artPieceInfo.find(
             (info) => info.slug === piece.slug

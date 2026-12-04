@@ -4,7 +4,7 @@ import useSWR from "swr";
 import { Routes, Route } from "react-router";
 import { useState, useEffect } from "react";
 
-import type { ArtPiece, ArtPieceInfo } from "./types";
+import type { ArtPiece, ArtPieceInfo, Theme } from "./types";
 
 import ArtPieces from "./components/ArtPieces/ArtPieces";
 import ArtPieceDetails from "./components/ArtPieceDetails/ArtPieceDetails";
@@ -36,6 +36,26 @@ function loadArtPiecesInfo(): ArtPieceInfo[] {
 export default function App() {
   const [artPieceInfo, setArtPieceInfo] =
     useState<ArtPieceInfo[]>(loadArtPiecesInfo);
+
+  // Theme state - default to light mode
+  const [theme, setTheme] = useState<Theme>(() => {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  });
+
+  // Persist selected theme in the browser
+  useEffect(() => {
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  // Apply selected theme to the document
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  // Toggle between light and dark themes
+  function toggleTheme() {
+    setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
+  }
 
   // Issue 9 - Persist Favorites and Comments in the Browser (Keitha)
   useEffect(() => {
@@ -113,7 +133,7 @@ export default function App() {
       <h1>Art Gallery</h1>
 
       {/* Issue 3 - App Navigation Design (Marco) */}
-      <Navigation />
+      <Navigation theme={theme} onToggleTheme={toggleTheme} />
 
       {/* Issue 3 - App Navigation Design (Marco): Route setup */}
       <Routes>
