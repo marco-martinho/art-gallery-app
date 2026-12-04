@@ -21,6 +21,15 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   const data: ArtPiece[] = await response.json();
   return data;
 }
+function loadArtPiecesInfo(): ArtPieceInfo[] {
+  const storedArtPieceInfo = localStorage.getItem("artPiecesInfo");
+  if (storedArtPieceInfo === null) {
+    return [];
+  } else {
+    const parsedInfo: ArtPieceInfo[] = JSON.parse(storedArtPieceInfo);
+    return parsedInfo;
+  }
+}
 
 export default function App() {
   const [artPieceInfo, setArtPieceInfo] = useState<ArtPieceInfo[]>([]);
