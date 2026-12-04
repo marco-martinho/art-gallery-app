@@ -21,6 +21,8 @@ async function fetcher(url: string): Promise<ArtPiece[]> {
   const data: ArtPiece[] = await response.json();
   return data;
 }
+
+// Issue 9 - Persist Favorites and Comments in the Browser (Keitha)
 function loadArtPiecesInfo(): ArtPieceInfo[] {
   const storedArtPieceInfo = localStorage.getItem("artPiecesInfo");
   if (storedArtPieceInfo === null) {
@@ -34,10 +36,13 @@ function loadArtPiecesInfo(): ArtPieceInfo[] {
 export default function App() {
   const [artPieceInfo, setArtPieceInfo] =
     useState<ArtPieceInfo[]>(loadArtPiecesInfo);
+
+  // Issue 9 - Persist Favorites and Comments in the Browser (Keitha)
   useEffect(() => {
     localStorage.setItem("artPiecesInfo", JSON.stringify(artPieceInfo));
   }, [artPieceInfo]);
 
+  // Issue 5 - Mark Art Pieces as Favorites (Keitha)
   function toggleFavoriteArtPiece(slug: string) {
     const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
     if (existingInfo) {
@@ -54,6 +59,7 @@ export default function App() {
     }
   }
 
+  // Issue 7 - Comments for Art Pieces (Marco)
   function addComment(slug: string, text: string) {
     const newComment = {
       text,
@@ -78,6 +84,7 @@ export default function App() {
     }
   }
 
+  // Issue 5 - Mark Art Pieces as Favorites (Keitha)
   function isArtPieceFavorite(slug: string): boolean {
     const pieceInfo = artPieceInfo.find((info) => info.slug === slug);
     const isFavorite = pieceInfo?.isFavorite ?? false;
@@ -104,8 +111,13 @@ export default function App() {
   return (
     <main>
       <h1>Art Gallery</h1>
+
+      {/* Issue 3 - App Navigation Design (Marco) */}
       <Navigation />
+
+      {/* Issue 3 - App Navigation Design (Marco): Route setup */}
       <Routes>
+        {/* Issue 2 - Spotlight Page (Keitha) */}
         <Route
           path="/"
           element={
@@ -116,6 +128,8 @@ export default function App() {
             />
           }
         />
+
+        {/* Issue 1 - Gallery Page (Keitha) */}
         <Route
           path="/art-pieces"
           element={
@@ -126,6 +140,8 @@ export default function App() {
             />
           }
         />
+
+        {/* Issue 4 - Art Piece Details Page (Marco) */}
         <Route
           path="/art-pieces/:slug"
           element={
@@ -137,7 +153,10 @@ export default function App() {
             />
           }
         />
+
+        {/* Issue 3 - App Navigation Design - Bonus Epoch routes (Marco) */}
         <Route path="/epoch" element={<Epoch pieces={data} />} />
+
         <Route
           path="/art-periods/:period"
           element={
@@ -148,6 +167,8 @@ export default function App() {
             />
           }
         />
+
+        {/* Issue 6 - Favorites Page (Keitha) */}
         <Route
           path="/favorites"
           element={
@@ -158,6 +179,7 @@ export default function App() {
             />
           }
         />
+
         <Route path="*" element={<p>Page not found</p>} />
       </Routes>
     </main>

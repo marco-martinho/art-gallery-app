@@ -1,3 +1,4 @@
+// Issue 1 - Gallery Page (Keitha)
 type ArtPiece = {
   imageSource: string;
   artist: string;
@@ -8,15 +9,42 @@ type ArtPiece = {
   slug: string;
 };
 
-type ArtPieceComment = {
-  text: string;
-  date: string;
+type ArtPiecesProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
 };
 
-type ArtPieceInfo = {
-  slug: string;
+// Issue 2 - Spotlight Page (Keitha)
+type SpotlightProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
+};
+
+// Issue 3 - App Navigation Design + Bonus Epoch routes (Marco)
+type ArtPeriodProps = {
+  pieces: ArtPiece[];
+};
+
+type EpochDetailsProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
+};
+
+// Issue 4 - Art Piece Details Page (Marco)
+type ArtPieceDetailsProps = {
+  pieces: ArtPiece[];
+  artPieceInfo: ArtPieceInfo[];
+  onToggleFavorite: (slug: string) => void;
+  onAddComment: (slug: string, text: string) => void;
+};
+
+// Issue 5/6 - Mark Art Pieces as Favorites (Keitha)
+type FavoriteButtonProps = {
   isFavorite: boolean;
-  comments: ArtPieceComment[];
+  onToggleFavorite: () => void;
 };
 
 type ArtPieceProps = {
@@ -28,42 +56,21 @@ type ArtPieceProps = {
   onToggleFavorite: () => void;
 };
 
-type ArtPieceDetailsProps = {
-  pieces: ArtPiece[];
-  artPieceInfo: ArtPieceInfo[];
-  onToggleFavorite: (slug: string) => void;
-  onAddComment: (slug: string, text: string) => void;
+// Issue 6/7 - Favorites Page / Comments for Art Pieces (Keitha / Marco)
+type ArtPieceComment = {
+  text: string;
+  date: string;
 };
 
-type EpochDetailsProps = {
-  pieces: ArtPiece[];
-  artPieceInfo: ArtPieceInfo[];
-  onToggleFavorite: (slug: string) => void;
-};
-
-type ArtPiecesProps = {
-  pieces: ArtPiece[];
-  artPieceInfo: ArtPieceInfo[];
-  onToggleFavorite: (slug: string) => void;
-};
-
-type SpotlightProps = {
-  pieces: ArtPiece[];
-  artPieceInfo: ArtPieceInfo[];
-  onToggleFavorite: (slug: string) => void;
-};
-
-type FavoriteButtonProps = {
+type ArtPieceInfo = {
+  slug: string;
   isFavorite: boolean;
-  onToggleFavorite: () => void;
+  comments: ArtPieceComment[];
 };
 
+// Issue 8 - Show Color Palette (Marco)
 type ColorPaletteProps = {
   colors: string[];
-};
-
-type ArtPeriodProps = {
-  pieces: ArtPiece[];
 };
 
 export type {
