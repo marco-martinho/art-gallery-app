@@ -1,3 +1,6 @@
+// Application-wide theme
+type Theme = "light" | "dark";
+
 // Issue 1 - Gallery Page (Keitha)
 type ArtPiece = {
   imageSource: string;
@@ -84,4 +87,5 @@ export type {
   ColorPaletteProps,
   FavoriteButtonProps,
   EpochDetailsProps,
+  Theme,
 };
