@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import type { ArtPiece } from "../../types";
+import "./Epoch.css";
 
 type EpochProps = {
   pieces: ArtPiece[];
