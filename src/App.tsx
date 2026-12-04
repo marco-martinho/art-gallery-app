@@ -172,11 +172,15 @@ export default function App() {
         <Route
           path="/favorites"
           element={
-            <ArtPieces
-              pieces={favoritePieces}
-              artPieceInfo={artPieceInfo}
-              onToggleFavorite={toggleFavoriteArtPiece}
-            />
+            favoritePieces.length > 0 ? (
+              <ArtPieces
+                pieces={favoritePieces}
+                artPieceInfo={artPieceInfo}
+                onToggleFavorite={toggleFavoriteArtPiece}
+              />
+            ) : (
+              <p className="empty-message">No favorites added yet</p>
+            )
           }
         />
 
