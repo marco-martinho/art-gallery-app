@@ -45,7 +45,7 @@
 
 .art-preview__info h2 {
   margin: 0 0 0.4rem;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   font-size: 1.15rem;
   font-weight: 500;
 }
