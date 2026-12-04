@@ -2,7 +2,7 @@ import "./styles.css";
 
 import useSWR from "swr";
 import { Routes, Route } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import type { ArtPiece, ArtPieceInfo } from "./types";
 
@@ -34,6 +34,9 @@ function loadArtPiecesInfo(): ArtPieceInfo[] {
 export default function App() {
   const [artPieceInfo, setArtPieceInfo] =
     useState<ArtPieceInfo[]>(loadArtPiecesInfo);
+  useEffect(() => {
+    localStorage.setItem("artPiecesInfo", JSON.stringify(artPieceInfo));
+  }, [artPieceInfo]);
 
   function toggleFavoriteArtPiece(slug: string) {
     const existingInfo = artPieceInfo.find((piece) => piece.slug === slug);
