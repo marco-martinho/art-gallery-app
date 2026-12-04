@@ -14,7 +14,7 @@ export default function FavoriteButton({
     >
       <Heart
         fill={isFavorite ? "red" : "none"}
-        stroke={isFavorite ? "red" : "black"}
+        stroke={isFavorite ? "red" : "currentColor"}
       />
     </button>
   );
