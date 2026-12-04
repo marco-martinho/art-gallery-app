@@ -20,7 +20,7 @@
 .spotlight img {
   display: block;
   width: auto;
-  max-height: 500px;
+  max-height: 600px;
   margin: 0 auto;
   object-fit: contain;
   border-radius: 10px;

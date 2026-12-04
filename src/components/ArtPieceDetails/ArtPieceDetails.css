@@ -8,9 +8,10 @@
 
 .art-piece-details__image {
   display: block;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   height: auto;
+  max-height: 600px;
   object-fit: contain;
   margin: 1rem auto 2rem;
 }
