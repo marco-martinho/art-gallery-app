@@ -15,18 +15,22 @@ export default function ArtPiecePreview({
   onToggleFavorite,
 }: ArtPieceProps) {
   return (
-    <article>
+    <article className="art-preview">
       <FavoriteButton
         isFavorite={isFavorite}
         onToggleFavorite={onToggleFavorite}
       />
-      <Link to={`/art-pieces/${slug}`}>
-        <img src={imageSource} alt={name} />
-        <p>{name}</p>
+
+      <Link to={`/art-pieces/${slug}`} className="art-preview__link">
+        <div className="art-preview__image-wrapper">
+          <img src={imageSource} alt={name} />
+        </div>
+
+        <div className="art-preview__info">
+          <h2>{name}</h2>
+          <p>by {artist}</p>
+        </div>
       </Link>
-      <p>
-        by <strong>{artist}</strong>
-      </p>
     </article>
   );
 }
