@@ -25,10 +25,10 @@ export default function Spotlight({
         <Link to={`/art-pieces/${spotlightPiece.slug}`}>
           <img src={spotlightPiece.imageSource} alt={spotlightPiece.name} />
           <p>{spotlightPiece.name}</p>
+          <p>
+            by <strong>{spotlightPiece.artist}</strong>
+          </p>
         </Link>
-        <p>
-          by <strong>{spotlightPiece.artist}</strong>
-        </p>
       </article>
     </section>
   );

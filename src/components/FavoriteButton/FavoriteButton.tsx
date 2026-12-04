@@ -8,10 +8,14 @@ export default function FavoriteButton({
 }: FavoriteButtonProps) {
   return (
     <button
+      className="favorite-button"
       onClick={onToggleFavorite}
       aria-label={isFavorite ? "remove from favorites" : "add to favorites"}
     >
-      <Heart fill={isFavorite ? "red" : "none"} />
+      <Heart
+        fill={isFavorite ? "red" : "none"}
+        stroke={isFavorite ? "red" : "black"}
+      />
     </button>
   );
 }

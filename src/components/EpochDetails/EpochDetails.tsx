@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import type { ArtPiece, EpochDetailsProps } from "../../types";
 import ArtPiecePreview from "../ArtPiecePreview/ArtPiecePreview";
+import "./EpochDetails.css";
 
 const periods = [
   {

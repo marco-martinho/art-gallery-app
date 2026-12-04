@@ -1,0 +1,43 @@
+.epoch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.epoch-card {
+  overflow: hidden;
+  padding: 1rem;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgb(41 40 36 / 5%);
+}
+
+.epoch-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.epoch-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.epoch-card a:hover img {
+  transform: scale(1.025);
+}
+
+.epoch-card h2 {
+  margin: 1.2rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 650px) {
+  .epoch-list {
+    grid-template-columns: 1fr;
+  }
+}

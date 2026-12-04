@@ -1,0 +1,57 @@
+.art-preview {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.art-preview:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgb(41 40 36 / 10%);
+}
+
+.art-preview__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.art-preview__image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #eae6df;
+}
+
+.art-preview__image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.art-preview:hover .art-preview__image-wrapper img {
+  transform: scale(1.045);
+}
+
+.art-preview__info {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.art-preview__info h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.art-preview__info p {
+  margin: 0;
+  color: #888078;
+  font-size: 0.9rem;
+}
